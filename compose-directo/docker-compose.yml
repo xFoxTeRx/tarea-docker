@@ -1,0 +1,29 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: tareadb
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin123
+    volumes:
+      - volumentarea:/var/lib/postgresql/data
+    networks:
+      - redtarea
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    volumes:
+      - volumentarea:/usr/share/nginx/html
+    networks:
+      - redtarea
+
+volumes:
+  volumentarea:
+
+networks:
+  redtarea:
+    external: true

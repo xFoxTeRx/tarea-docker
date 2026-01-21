@@ -1,0 +1,26 @@
+services:
+  postgres:
+    build: ../postgres
+    container_name: postgres_tarea
+    volumes:
+      - volumentarea:/var/lib/postgresql/data
+    networks:
+      - redtarea
+    restart: always
+
+  nginx:
+    build: ../nginx
+    container_name: nginx_tarea
+    ports:
+      - "8080:80"
+    networks:
+      - redtarea
+    depends_on:
+      - postgres
+
+volumes:
+  volumentarea:
+
+networks:
+  redtarea:
+    external: true
